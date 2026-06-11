@@ -2,7 +2,7 @@ from rest_framework import serializers
 from .models import (
     UserProfile,
     ContactDetail,
-    EmploymentDetails,
+    EmployDetails,
     SalaryBankDetail,
     EducationalDetail,
     ExperienceDetail,
@@ -39,7 +39,7 @@ class EmploymentDetailSerializer(serializers.ModelSerializer):
  
     class Meta:
 
-        model = EmploymentDetails
+        model = EmployDetails
         fields = [
 
            'id',

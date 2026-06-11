@@ -91,7 +91,7 @@ class ContactDetail(models.Model):
 
 
 
-class EmploymentDetails(models.Model):
+class EmployDetails(models.Model):
 
     id = models.UUIDField(primary_key = True, default=uuid.uuid4)
     employ_id = models.CharField(max_length = 50, blank = True, unique = True)
