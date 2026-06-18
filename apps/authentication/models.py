@@ -45,12 +45,12 @@ class User(AbstractBaseUser, PermissionsMixin):
     id = models.UUIDField(primary_key = True, default = uuid.uuid4)
     email = models.EmailField(unique = True)
     role = models.CharField(max_length = 20, choices = Role.choices, default = Role.USER)
-    invite_token = models.UUIDField(default = uuid.uuid4, unique = True)
+    invite_token = models.UUIDField(default = uuid.uuid4, null = True, blank = True )
     invite_accepted = models.BooleanField(default = False)
 
     is_staff = models.BooleanField(default = False)
     is_active = models.BooleanField(default = True)
-    creates_at = models.DateTimeField(auto_now_add = True)
+    created_at = models.DateTimeField(auto_now_add = True)
     updated_at = models.DateTimeField(auto_now = True)
 
     USERNAME_FIELD = 'email'

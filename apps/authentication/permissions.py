@@ -9,7 +9,7 @@ class IsAdmin(BasePermission):
 
             request.user and
             request.user.is_authenticated and
-            request.user.is_admin
+            request.user.role == 'admin'
         )
     
 
@@ -21,7 +21,7 @@ class IsManagerOrAdminUser(BasePermission):
 
             request.user and
             request.user.is_authenticated and
-            request.user.is_admin or request.user.is_manager
+            request.user.role in ['admin', 'manager']
             
             )
     
@@ -49,7 +49,7 @@ class IsOwnerOrAdminUser(BasePermission):
     
     def has_object_permission(self, request, obj):
 
-        if request.user.is_admin:
+        if request.user.role == 'admin':
             return True
         
 
