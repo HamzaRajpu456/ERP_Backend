@@ -46,9 +46,10 @@ INSTALLED_APPS = [
     'rest_framework_simplejwt.token_blacklist',
 
     'apps.authentication',
-    'apps.projects',
+    'apps.projects_board',
     'apps.timesheets',
     'apps.tasks',
+
     
 ]
 
@@ -88,9 +89,9 @@ WSGI_APPLICATION = 'my_project.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'erp_db',
-        'USER': 'postgres',
-        'PASSWORD': 'Hamza@31',
+        'NAME': 'db_name',
+        'USER': 'user_name',
+        'PASSWORD': 'password',
         'HOST': 'localhost',
         'PORT': '5432',
     }
