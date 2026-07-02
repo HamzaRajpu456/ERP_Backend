@@ -72,7 +72,7 @@ class BoardColumn(models.Model):
 
     ]
 
-    status = models.CharField(max_length = 30, choices = STATUS_CHOICES, null = True, blank = True)
+    status = models.CharField(max_length = 30, choices = STATUS_CHOICES,  null = True, blank = True)
     position = models.IntegerField(default = 0)
     created_at = models.DateTimeField(auto_now_add = True)
 
@@ -115,7 +115,7 @@ class Ticket(models.Model):
 
     ]
 
-    status = models.CharField(max_length = 30, choices = STATUS_CHOICES, default = 'Todo')
+    status = models.CharField(max_length = 30, choices = STATUS_CHOICES, default = 'todo')
 
     PRIORITY_CHOICES = [
         
