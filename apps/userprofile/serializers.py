@@ -105,6 +105,7 @@ class EducationalDetailSerializer(serializers.ModelSerializer):
             'degree',
             'institution',
             'field_of_study',
+            'enroll_status'
             'start_year',
             'end_year',
             'grade',
@@ -141,7 +142,7 @@ class ExperienceDetailSerializer(serializers.ModelSerializer):
         end_date = data.get('end_date', None)
 
         if not is_current and not end_date:
-            raise serializers.ValidationError('End date is mondatory if you are not working!')
+            raise serializers.ValidationError('End date is mandatory if you are not working!')
         
         return data
     

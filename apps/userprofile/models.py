@@ -41,7 +41,6 @@ class UserProfile(models.Model):
 
     marital_status = models.CharField(max_length = 15, choices = MARITAL_STATUS_CHOICES, blank = True)
 
-    joining_date = models.DateField(blank = True, null = True)
 
     EMPLOYMENT_STATUS_CHOICES = [
         ('active', 'Active'),
@@ -70,18 +69,18 @@ class UserProfile(models.Model):
 class ContactDetail(models.Model):
 
     id = models.UUIDField(primary_key = True, default = uuid.uuid4)
-    phone = models.CharField(max_length = 20, blank = True)
-    email = models.CharField(unique = True, blank = True)
+    phone = models.CharField(max_length = 50, blank = True)
+    email = models.EmailField(max_length = 255, unique = True, blank = True, null = True)
     address = models.TextField(blank = True)
-    province = models.CharField(max_length = 20, blank = True)
-    city = models.CharField(max_length = 20, blank = True)
-    district = models.CharField(max_length = 10, blank = True, null = True)
+    province = models.CharField(max_length = 100, blank = True)
+    city = models.CharField(max_length = 100, blank = True)
+    district = models.CharField(max_length = 100, blank = True, null = True)
 
     profile = models.OneToOneField(UserProfile, on_delete = models.CASCADE, related_name = 'contact')
 
-    emergency_contact_name = models.CharField(max_length = 20, blank = True, null = True)
-    emergency_no = models.CharField(max_length = 20, blank = True, null = True)
-    relation = models.CharField(max_length = 20, blank = True, null = True)
+    emergency_contact_name = models.CharField(max_length = 50, blank = True, null = True)
+    emergency_no = models.CharField(max_length = 50, blank = True, null = True)
+    relation = models.CharField(max_length = 50, blank = True, null = True)
 
     
 
@@ -94,9 +93,9 @@ class ContactDetail(models.Model):
 class EmployDetails(models.Model):
 
     id = models.UUIDField(primary_key = True, default=uuid.uuid4)
-    employ_id = models.CharField(max_length = 50, blank = True, unique = True)
-    department = models.CharField(max_length = 20, blank = True)
-    designation = models.CharField(max_length = 20, blank = True)
+    employ_id = models.CharField(max_length = 50, blank = True, null = True, unique = True)
+    department = models.CharField(max_length = 50, blank = True)
+    designation = models.CharField(max_length = 50, blank = True)
 
     
     profile = models.OneToOneField(UserProfile, on_delete = models.CASCADE, related_name = 'employment')
@@ -112,8 +111,8 @@ class EmployDetails(models.Model):
 
     employment_type = models.CharField(max_length = 20, choices = EMPLOYMENT_TYPE_CHOICES, blank = True)
     joining_date = models.DateField(blank = True, null = True)
-    probation_end_date = models.DateField(blank = True)
-    confirmation_date = models.DateField(blank = True)
+    probation_end_date = models.DateField(blank = True, null = True)
+    confirmation_date = models.DateField(blank = True, null = True)
     shift_start_time = models.TimeField(blank=True, null=True) 
     shift_end_time   = models.TimeField(blank=True, null=True) 
 
@@ -125,7 +124,7 @@ class EmployDetails(models.Model):
         ('resigned', 'Resigned'),
     ]
 
-    status = models.CharField(max_length = 20, choices = STATUS_CHOICES, default = 'Active')
+    status = models.CharField(max_length = 20, choices = STATUS_CHOICES, default = 'active')
     supervisor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete = models.SET_NULL, null = True, blank = True, related_name = 'subordinates')
 
 
@@ -165,13 +164,13 @@ class EmployDetails(models.Model):
 class SalaryBankDetail(models.Model):
 
     id = models.UUIDField(primary_key = True, default = uuid.uuid4)
-    bank_name = models.CharField(max_length = 50, blank = True)
-    account_no = models.CharField(max_length = 50, blank = True)
-    account_title = models.CharField(max_length = 50, blank = True)
-    iban = models.CharField(max_length = 50, blank = True, null = True)
+    bank_name = models.CharField(max_length = 100, blank = True)
+    account_no = models.CharField(max_length = 100, blank = True)
+    account_title = models.CharField(max_length = 100, blank = True)
+    iban = models.CharField(max_length = 100, blank = True, null = True)
 
     profile = models.OneToOneField(UserProfile, on_delete = models.CASCADE, related_name = 'salary_bank')
-    basic_salary = models.DecimalField(max_digits = 10, decimal_places = 2, blank = True)
+    basic_salary = models.DecimalField(max_digits = 10, decimal_places = 2, null = True, blank = True)
     tax_deduction = models.DecimalField(max_digits = 10, decimal_places = 2, null = True, blank = True)
     provident_fund = models.DecimalField(max_digits = 10, decimal_places = 2, null = True, blank = True)
     advance_salary = models.DecimalField(max_digits = 10, decimal_places = 2, null = True, blank = True)
@@ -190,12 +189,23 @@ class SalaryBankDetail(models.Model):
 class EducationalDetail(models.Model):
 
     id = models.UUIDField(primary_key = True, default = uuid.uuid4)
-    degree = models.CharField(max_length = 20)
-    institution = models.CharField(max_length = 20)
-    field_of_study = models.CharField(max_length = 20)
+    degree = models.CharField(max_length = 100)
+    institution = models.CharField(max_length = 100)
+    field_of_study = models.CharField(max_length = 100)
+
+
+    ENROLL_STATUS_CHOICES = [
+
+        ('completed', 'Completed'),
+        ('awaited',   'Awaited'),
+    
+    ]
+
+    enroll_status = models.CharField(max_length=20, choices = ENROLL_STATUS_CHOICES, default = 'completed')
+
     start_year = models.IntegerField(null = True, blank = True)
     end_year = models.IntegerField(null = True, blank = True)
-    grade = models.DecimalField(max_digits = 5, decimal_places = 2)
+    grade = models.DecimalField(max_digits = 5, decimal_places = 2, null = True, blank = True)
     
     profile = models.ForeignKey(UserProfile, on_delete = models.CASCADE, related_name = 'education')
 
@@ -210,8 +220,8 @@ class ExperienceDetail(models.Model):
 
     id = models.UUIDField(primary_key = True, default = uuid.uuid4)
     profile = models.ForeignKey(UserProfile, on_delete = models.CASCADE, related_name = 'experience')
-    company_name = models.CharField(max_length = 20)
-    job_title    = models.CharField(max_length = 20)
+    company_name = models.CharField(max_length = 100)
+    job_title    = models.CharField(max_length = 100)
     start_date   = models.DateField(null=True, blank=True)
     end_date     = models.DateField(null=True, blank=True)
     description  = models.TextField(blank=True)
@@ -240,7 +250,7 @@ class UserDocument(models.Model):
 
     document_type = models.CharField(max_length = 20, choices = DOCUMENT_TYPE_CHOICES)
     file_url   = models.URLField()
-    file_name  = models.CharField(max_length = 20)
+    file_name  = models.CharField(max_length = 100)
     uploaded_at = models.DateTimeField(auto_now_add = True)
 
 
