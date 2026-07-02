@@ -22,4 +22,7 @@ urlpatterns = [
  
     path('api/auth/', include('apps.authentication.urls')),
 
+    path('api/profile/', include('apps.userprofile.urls')),
+
+
 ]

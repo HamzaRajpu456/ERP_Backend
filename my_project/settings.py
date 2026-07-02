@@ -49,6 +49,8 @@ INSTALLED_APPS = [
     'apps.projects',
     'apps.timesheets',
     'apps.tasks',
+    'apps.userprofile',
+    
     
 ]
 
@@ -88,9 +90,9 @@ WSGI_APPLICATION = 'my_project.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'erp_db',
-        'USER': 'postgres',
-        'PASSWORD': 'Hamza@31',
+        'NAME': 'db_name',
+        'USER': 'username',
+        'PASSWORD': 'password',
         'HOST': 'localhost',
         'PORT': '5432',
     }
