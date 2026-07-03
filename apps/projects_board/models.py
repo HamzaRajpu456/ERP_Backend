@@ -1,6 +1,7 @@
 from django.db import models
 from django.conf import settings
 import uuid
+from django.db import transaction
 
 
 # Create your models here.
@@ -96,7 +97,7 @@ class Ticket(models.Model):
     id = models.UUIDField(primary_key = True, default = uuid.uuid4)
     board = models.ForeignKey(Board, on_delete = models.CASCADE, related_name = 'tickets')
     column = models.ForeignKey(BoardColumn, on_delete = models.SET_NULL, null = True, related_name = 'tickets')
-    ticket_number = models.CharField(max_length = 20, blank = True)
+    ticket_number = models.CharField(max_length = 20, blank = True, unique = True)
     title = models.CharField(max_length = 255)
     description = models.TextField(blank = True)
 
@@ -163,26 +164,26 @@ class Ticket(models.Model):
 
 
     def save(self, *args, **kwargs):
-
-        if not self.ticket_number:
-            
-            count = Ticket.objects.filter(board = self.board).count()
-            prefix = self.board.name[:2].upper()
-            self.ticket_number = f"{prefix}-{count + 1}"
-
-        if self.status:
-
+        
+        if self.status and self.board_id:
             try:
-
-                matching_column = BoardColumn.objects.get(board = self.board, status = self.status)
-                self.column = matching_column
-
-            except BoardColumn.DoesNotExist:    
                 
+                self.column = BoardColumn.objects.get(board = self.board, status = self.status)
+
+            except BoardColumn.DoesNotExist:
                 pass
 
+        if not self.ticket_number:
 
-        super().save(*args, **kwargs)    
+            with transaction.atomic():
+               
+                count  = Ticket.objects.select_for_update().filter(board = self.board).count()
+                prefix = self.board.name[:2].upper()
+                self.ticket_number = f"{prefix}-{count + 1}"
+                super().save(*args, **kwargs)
+        else:
+            
+            super().save(*args, **kwargs)   
 
 
 
