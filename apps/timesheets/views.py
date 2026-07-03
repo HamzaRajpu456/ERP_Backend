@@ -156,9 +156,9 @@ class MyTimeSheetListView(APIView):
 
         for date, entries in grouped.items():
 
-            total_minutes = sum(e.totel_duration for e in entries 
+            total_minutes = sum(e.total_duration for e in entries 
             
-            if e.totel_duration)
+            if e.total_duration)
 
             hours   = total_minutes // 60
             minutes = total_minutes % 60

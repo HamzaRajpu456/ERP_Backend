@@ -52,12 +52,12 @@ class TimeSheetStopSerializer(serializers.ModelSerializer):
 
             'id',
             'end_time',
-            'totel_duration',
+            'total_duration',
             'is_running',
 
         ]
 
-        read_only_fields = ['id', 'totel_duration', 'is_running']
+        read_only_fields = ['id', 'total_duration', 'is_running']
 
 
     def validate_end_time(self, value):
@@ -127,7 +127,7 @@ class TimeSheetDetailSerializer(serializers.ModelSerializer):
             'description',
             'start_time',
             'end_time',
-            'totel_duration',
+            'total_duration',
             'duration_display',  
             'is_running',
             'work_date',
@@ -140,11 +140,11 @@ class TimeSheetDetailSerializer(serializers.ModelSerializer):
 
     def get_duration_display(self, obj):
     
-        if not obj.totel_duration:
+        if not obj.total_duration:
             return '0h 0min'
 
-        hours   = obj.totel_duration // 60   
-        minutes = obj.totel_duration % 60  
+        hours   = obj.total_duration // 60   
+        minutes = obj.total_duration % 60  
 
         return f"{hours}h {minutes}min"
             
@@ -174,11 +174,11 @@ class TimeSheetListSerializer(serializers.ModelSerializer):
 
     def get_duration_display(self, obj):
 
-        if not obj.totel_duration:
+        if not obj.total_duration:
             return '0h 0min'
         
-        hours   = obj.totel_duration // 60
-        minutes = obj.totel_duration % 60
+        hours   = obj.total_duration // 60
+        minutes = obj.total_duration % 60
 
         return f"{hours}h {minutes}min"
 

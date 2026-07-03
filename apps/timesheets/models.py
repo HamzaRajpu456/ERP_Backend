@@ -14,7 +14,7 @@ class TimeSheet(models.Model):
     end_time = models.DateTimeField(null = True, blank = True) 
     is_running = models.BooleanField(default = False)
     work_date = models.DateField()
-    totel_duration = models.IntegerField(null = True, blank = True)
+    total_duration = models.IntegerField(null = True, blank = True)
 
 
     created_at = models.DateTimeField(auto_now_add = True)
@@ -28,7 +28,7 @@ class TimeSheet(models.Model):
 
 
     def __str__(self):
-        return f"{self.work_date}   {self.description}  {self.project_name}  {self.totel_duration}"
+        return f"{self.work_date}   {self.description}  {self.project_name}  {self.total_duration}"
     
 
     
@@ -37,7 +37,7 @@ class TimeSheet(models.Model):
         if self.start_time and self.end_time:
             diff = self.end_time - self.start_time
 
-            self.totel_duration = int(diff.total_seconds() // 60)
+            self.total_duration = int(diff.total_seconds() // 60)
 
 
     
